@@ -1,0 +1,428 @@
+rules:
+  - rule_id: 1
+    enabled: true
+    category: "Health and Availability"
+    target: "Web Application"
+    metric: "web_app_consecutive_failures"
+    condition: "gte"
+    value: 3
+    severity: "SEV1"
+    threshold: "3 consecutive failures"
+    description: "Web application failed 3 consecutive times"
+
+  - rule_id: 2
+    enabled: true
+    category: "Health and Availability"
+    target: "API Endpoint"
+    metric: "api_endpoint_consecutive_failures"
+    condition: "gte"
+    value: 3
+    severity: "SEV1"
+    threshold: "3 consecutive failures"
+    description: "API endpoint failed 3 consecutive times"
+
+  - rule_id: 3
+    enabled: true
+    category: "Health and Availability"
+    target: "DB Connection"
+    metric: "db_connection_consecutive_failures"
+    condition: "gte"
+    value: 3
+    severity: "SEV1"
+    threshold: "3 consecutive failures"
+    description: "DB connection failed 3 consecutive times"
+
+  - rule_id: 4
+    enabled: true
+    category: "Health and Availability"
+    target: "External system Integration"
+    metric: "external_system_consecutive_failures"
+    condition: "gte"
+    value: 3
+    severity: "SEV1"
+    threshold: "3 consecutive failures"
+    description: "External system integration failed 3 consecutive times"
+
+  - rule_id: 5
+    enabled: true
+    category: "Health and Availability"
+    target: "Generative AI API Connectivity"
+    metric: "genai_api_connectivity_consecutive_failures"
+    condition: "gte"
+    value: 3
+    severity: "SEV1"
+    threshold: "3 consecutive failures"
+    description: "Generative AI API connectivity failed 3 consecutive times"
+
+  - rule_id: 6
+    enabled: true
+    category: "Application Performance"
+    target: "Response Time (Without LLM)"
+    metric: "response_time_without_llm_ms"
+    baseline_metric: "response_time_without_llm_target_ms"
+    duration_metric: "response_time_without_llm_target_breach_minutes"
+    condition: "gt_for_duration"
+    value: 1.0
+    duration_value: 10
+    severity: "SEV2"
+    threshold: "Target exceeded for 10 minutes"
+    description: "Response time without LLM exceeded target for 10 minutes"
+
+  - rule_id: 6
+    enabled: true
+    category: "Application Performance"
+    target: "Response Time (Without LLM)"
+    metric: "response_time_without_llm_ms"
+    baseline_metric: "response_time_without_llm_target_ms"
+    duration_metric: "response_time_without_llm_target_breach_minutes"
+    condition: "gte_multiplier_for_duration"
+    value: 2.0
+    duration_value: 10
+    severity: "SEV1"
+    threshold: "2x target exceeded for 10 minutes"
+    description: "Response time without LLM exceeded 2x target for 10 minutes"
+
+  - rule_id: 7
+    enabled: true
+    category: "Application Performance"
+    target: "Response Time (With LLM)"
+    metric: "response_time_with_llm_ms"
+    baseline_metric: "response_time_with_llm_target_ms"
+    duration_metric: "response_time_with_llm_target_breach_minutes"
+    condition: "gt_for_duration"
+    value: 1.0
+    duration_value: 10
+    severity: "SEV2"
+    threshold: "Target exceeded for 10 minutes"
+    description: "Response time with LLM exceeded target for 10 minutes"
+
+  - rule_id: 7
+    enabled: true
+    category: "Application Performance"
+    target: "Response Time (With LLM)"
+    metric: "response_time_with_llm_ms"
+    baseline_metric: "response_time_with_llm_target_ms"
+    duration_metric: "response_time_with_llm_target_breach_minutes"
+    condition: "gte_multiplier_for_duration"
+    value: 2.0
+    duration_value: 10
+    severity: "SEV1"
+    threshold: "2x target exceeded for 10 minutes"
+    description: "Response time with LLM exceeded 2x target for 10 minutes"
+
+  - rule_id: 8
+    enabled: true
+    category: "Application Performance"
+    target: "HTTP 5xx Error Rate"
+    metric: "http_5xx_error_rate_percent"
+    duration_metric: "http_5xx_error_rate_breach_minutes"
+    condition: "gte_for_duration"
+    value: 1.0
+    duration_value: 5
+    severity: "SEV2"
+    threshold: "1% or higher for 5 minutes"
+    description: "HTTP 5xx error rate reached 1% for 5 minutes"
+
+  - rule_id: 8
+    enabled: true
+    category: "Application Performance"
+    target: "HTTP 5xx Error Rate"
+    metric: "http_5xx_error_rate_percent"
+    duration_metric: "http_5xx_error_rate_breach_minutes"
+    condition: "gte_for_duration"
+    value: 5.0
+    duration_value: 5
+    severity: "SEV1"
+    threshold: "5% or higher for 5 minutes"
+    description: "HTTP 5xx error rate reached 5% for 5 minutes"
+
+  - rule_id: 9
+    enabled: true
+    category: "Application Performance"
+    target: "Exception Count"
+    metric: "exception_count_current_week"
+    comparison_metric: "exception_count_previous_week"
+    condition: "change_multiplier_gte"
+    value: 2.0
+    severity: "SEV3"
+    threshold: "2x increase compared to previous week"
+    description: "Exception count increased 2x compared to previous week"
+
+  - rule_id: 10
+    enabled: true
+    category: "Resource"
+    target: "Concurrent Connections"
+    metric: "concurrent_connections"
+    baseline_metric: "design_capacity_connections"
+    condition: "percent_capacity_gte"
+    value: 0.90
+    severity: "SEV3"
+    threshold: "90% of design capacity reached"
+    description: "Concurrent connections reached 90% of design capacity"
+
+  - rule_id: 10
+    enabled: true
+    category: "Resource"
+    target: "Concurrent Connections"
+    metric: "concurrent_connections"
+    baseline_metric: "design_capacity_connections"
+    condition: "capacity_exceeded"
+    value: 1.0
+    severity: "SEV2"
+    threshold: "Capacity exceeded"
+    description: "Concurrent connections exceeded design capacity"
+
+  - rule_id: 11
+    enabled: true
+    category: "Resource"
+    target: "CPU Utilization"
+    metric: "cpu_utilization_percent"
+    duration_metric: "cpu_80_breach_minutes"
+    condition: "gte_for_duration"
+    value: 80.0
+    duration_value: 15
+    severity: "SEV2"
+    threshold: "80% or higher for 15 minutes"
+    description: "CPU utilization stayed at or above 80% for 15 minutes"
+
+  - rule_id: 11
+    enabled: true
+    category: "Resource"
+    target: "CPU Utilization"
+    metric: "cpu_utilization_percent"
+    duration_metric: "cpu_95_breach_minutes"
+    condition: "gte_for_duration"
+    value: 95.0
+    duration_value: 10
+    severity: "SEV1"
+    threshold: "95% or higher for 10 minutes"
+    description: "CPU utilization stayed at or above 95% for 10 minutes"
+
+  - rule_id: 12
+    enabled: true
+    category: "Resource"
+    target: "Memory Utilization"
+    metric: "memory_utilization_percent"
+    duration_metric: "memory_80_breach_minutes"
+    condition: "gte_for_duration"
+    value: 80.0
+    duration_value: 15
+    severity: "SEV2"
+    threshold: "80% or higher for 15 minutes"
+    description: "Memory utilization stayed at or above 80% for 15 minutes"
+
+  - rule_id: 13
+    enabled: true
+    category: "Resource"
+    target: "Memory Pressure"
+    metric: "memory_pressure_detected"
+    condition: "bool_true"
+    value: true
+    severity: "SEV1"
+    threshold: "On detection"
+    description: "Memory pressure detected"
+
+  - rule_id: 14
+    enabled: true
+    category: "Resource"
+    target: "Storage Utilization"
+    metric: "storage_utilization_percent"
+    condition: "gte"
+    value: 80.0
+    severity: "SEV3"
+    threshold: "80% or higher"
+    description: "Storage utilization reached 80%"
+
+  - rule_id: 14
+    enabled: true
+    category: "Resource"
+    target: "Storage Utilization"
+    metric: "storage_utilization_percent"
+    condition: "gte"
+    value: 90.0
+    severity: "SEV2"
+    threshold: "90% or higher"
+    description: "Storage utilization reached 90%"
+
+  - rule_id: 15
+    enabled: true
+    category: "Resource"
+    target: "DB Connections"
+    metric: "db_connections_in_use"
+    baseline_metric: "db_connection_max_capacity"
+    condition: "percent_capacity_gte"
+    value: 0.85
+    severity: "SEV3"
+    threshold: "85% of maximum capacity"
+    description: "DB connections reached 85% of maximum capacity"
+
+  - rule_id: 16
+    enabled: true
+    category: "Resource"
+    target: "DB Connection Exhaustion"
+    metric: "db_connection_exhaustion_detected"
+    condition: "bool_true"
+    value: true
+    severity: "SEV1"
+    threshold: "Connection failure"
+    description: "DB connection exhaustion detected"
+
+  - rule_id: 17
+    enabled: true
+    category: "Batch"
+    target: "Abnormal Termination"
+    metric: "batch_abnormal_termination_detected"
+    condition: "bool_true"
+    value: true
+    severity: "SEV1"
+    threshold: "On detection"
+    description: "Batch abnormal termination detected"
+
+  - rule_id: 18
+    enabled: true
+    category: "Batch"
+    target: "Incomplete within Time Limit"
+    metric: "batch_time_limit_exceeded"
+    condition: "bool_true"
+    value: true
+    severity: "SEV1"
+    threshold: "Time limit exceeded"
+    description: "Batch time limit exceeded"
+
+  - rule_id: 19
+    enabled: true
+    category: "External Integration"
+    target: "Execution Time Exceeded"
+    metric: "execution_time_seconds"
+    baseline_metric: "expected_execution_time_seconds"
+    condition: "percent_capacity_gte"
+    value: 1.2
+    severity: "SEV2"
+    threshold: "Expected time + 20%"
+    description: "Execution time exceeded expected time by 20%"
+
+  - rule_id: 20
+    enabled: true
+    category: "External Integration"
+    target: "Abnormal Ingestion Count"
+    metric: "ingestion_count_current_day"
+    comparison_metric: "ingestion_count_previous_day"
+    condition: "change_percent_abs_gte"
+    value: 0.30
+    severity: "SEV2"
+    threshold: "±30% compared to previous day"
+    description: "Ingestion count changed by ±30% compared to previous day"
+
+  - rule_id: 21
+    enabled: true
+    category: "External Integration"
+    target: "Timeout Rate"
+    metric: "external_integration_timeout_rate_percent"
+    condition: "gte"
+    value: 3.0
+    severity: "SEV2"
+    threshold: "3% or higher"
+    description: "External integration timeout rate reached 3%"
+
+  - rule_id: 21
+    enabled: true
+    category: "External Integration"
+    target: "Timeout Rate"
+    metric: "external_integration_timeout_rate_percent"
+    condition: "gte"
+    value: 10.0
+    severity: "SEV1"
+    threshold: "10% or higher"
+    description: "External integration timeout rate reached 10%"
+
+  - rule_id: 22
+    enabled: true
+    category: "External Integration"
+    target: "Consecutive Failures"
+    metric: "external_integration_consecutive_failures"
+    condition: "gte"
+    value: 5
+    severity: "SEV2"
+    threshold: "5 consecutive times"
+    description: "External integration consecutive failures reached 5"
+
+  - rule_id: 22
+    enabled: true
+    category: "External Integration"
+    target: "Consecutive Failures"
+    metric: "external_integration_consecutive_failures"
+    condition: "gte"
+    value: 10
+    severity: "SEV1"
+    threshold: "10 consecutive times"
+    description: "External integration consecutive failures reached 10"
+
+  - rule_id: 23
+    enabled: true
+    category: "External Integration"
+    target: "Response Time Increase"
+    metric: "external_integration_response_time_ms"
+    baseline_metric: "external_integration_normal_response_time_ms"
+    duration_metric: "external_integration_response_time_breach_minutes"
+    condition: "gte_multiplier_for_duration"
+    value: 2.0
+    duration_value: 10
+    severity: "SEV2"
+    threshold: "2x normal levels for 10 minutes"
+    description: "External integration response time reached 2x normal for 10 minutes"
+
+  - rule_id: 24
+    enabled: true
+    category: "Generative AI"
+    target: "Call Failure Rate"
+    metric: "genai_call_failure_rate_percent"
+    condition: "gte"
+    value: 3.0
+    severity: "SEV2"
+    threshold: "3% or higher"
+    description: "Generative AI call failure rate reached 3%"
+
+  - rule_id: 24
+    enabled: true
+    category: "Generative AI"
+    target: "Call Failure Rate"
+    metric: "genai_call_failure_rate_percent"
+    condition: "gte"
+    value: 10.0
+    severity: "SEV1"
+    threshold: "10% or higher"
+    description: "Generative AI call failure rate reached 10%"
+
+  - rule_id: 25
+    enabled: true
+    category: "Generative AI"
+    target: "Timeout Rate"
+    metric: "genai_timeout_rate_percent"
+    condition: "gte"
+    value: 3.0
+    severity: "SEV2"
+    threshold: "3% or higher"
+    description: "Generative AI timeout rate reached 3%"
+
+  - rule_id: 25
+    enabled: true
+    category: "Generative AI"
+    target: "Timeout Rate"
+    metric: "genai_timeout_rate_percent"
+    condition: "gte"
+    value: 10.0
+    severity: "SEV1"
+    threshold: "10% or higher"
+    description: "Generative AI timeout rate reached 10%"
+
+  - rule_id: 26
+    enabled: true
+    category: "Generative AI"
+    target: "Average Token Count"
+    metric: "genai_average_token_count_current_week"
+    comparison_metric: "genai_average_token_count_previous_week"
+    condition: "change_multiplier_gte"
+    value: 1.5
+    severity: "SEV3"
+    threshold: "+50% compared to previous week"
+    description: "Generative AI average token count increased by 50% compared to previous week"

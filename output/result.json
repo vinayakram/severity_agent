@@ -1,0 +1,424 @@
+{
+  "highest_severity": "SEV1",
+  "incidents": [
+    {
+      "rule_id": 1,
+      "category": "Health and Availability",
+      "target": "Web Application",
+      "severity": "SEV1",
+      "description": "Web application failed 3 consecutive times",
+      "threshold": "3 consecutive failures",
+      "actual_value": {
+        "web_app_consecutive_failures": 3
+      }
+    },
+    {
+      "rule_id": 2,
+      "category": "Health and Availability",
+      "target": "API Endpoint",
+      "severity": "SEV1",
+      "description": "API endpoint failed 3 consecutive times",
+      "threshold": "3 consecutive failures",
+      "actual_value": {
+        "api_endpoint_consecutive_failures": 3
+      }
+    },
+    {
+      "rule_id": 3,
+      "category": "Health and Availability",
+      "target": "DB Connection",
+      "severity": "SEV1",
+      "description": "DB connection failed 3 consecutive times",
+      "threshold": "3 consecutive failures",
+      "actual_value": {
+        "db_connection_consecutive_failures": 3
+      }
+    },
+    {
+      "rule_id": 4,
+      "category": "Health and Availability",
+      "target": "External system Integration",
+      "severity": "SEV1",
+      "description": "External system integration failed 3 consecutive times",
+      "threshold": "3 consecutive failures",
+      "actual_value": {
+        "external_system_consecutive_failures": 3
+      }
+    },
+    {
+      "rule_id": 5,
+      "category": "Health and Availability",
+      "target": "Generative AI API Connectivity",
+      "severity": "SEV1",
+      "description": "Generative AI API connectivity failed 3 consecutive times",
+      "threshold": "3 consecutive failures",
+      "actual_value": {
+        "genai_api_connectivity_consecutive_failures": 3
+      }
+    },
+    {
+      "rule_id": 6,
+      "category": "Application Performance",
+      "target": "Response Time (Without LLM)",
+      "severity": "SEV1",
+      "description": "Response time without LLM exceeded 2x target for 10 minutes",
+      "threshold": "2x target exceeded for 10 minutes",
+      "actual_value": {
+        "response_time_without_llm_ms": 2400.0,
+        "response_time_without_llm_target_ms": 1000.0,
+        "response_time_without_llm_target_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 7,
+      "category": "Application Performance",
+      "target": "Response Time (With LLM)",
+      "severity": "SEV1",
+      "description": "Response time with LLM exceeded 2x target for 10 minutes",
+      "threshold": "2x target exceeded for 10 minutes",
+      "actual_value": {
+        "response_time_with_llm_ms": 4200.0,
+        "response_time_with_llm_target_ms": 2000.0,
+        "response_time_with_llm_target_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 8,
+      "category": "Application Performance",
+      "target": "HTTP 5xx Error Rate",
+      "severity": "SEV1",
+      "description": "HTTP 5xx error rate reached 5% for 5 minutes",
+      "threshold": "5% or higher for 5 minutes",
+      "actual_value": {
+        "http_5xx_error_rate_percent": 5.2,
+        "http_5xx_error_rate_breach_minutes": 5
+      }
+    },
+    {
+      "rule_id": 11,
+      "category": "Resource",
+      "target": "CPU Utilization",
+      "severity": "SEV1",
+      "description": "CPU utilization stayed at or above 95% for 10 minutes",
+      "threshold": "95% or higher for 10 minutes",
+      "actual_value": {
+        "cpu_utilization_percent": 97.0,
+        "cpu_95_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 13,
+      "category": "Resource",
+      "target": "Memory Pressure",
+      "severity": "SEV1",
+      "description": "Memory pressure detected",
+      "threshold": "On detection",
+      "actual_value": {
+        "memory_pressure_detected": true
+      }
+    },
+    {
+      "rule_id": 16,
+      "category": "Resource",
+      "target": "DB Connection Exhaustion",
+      "severity": "SEV1",
+      "description": "DB connection exhaustion detected",
+      "threshold": "Connection failure",
+      "actual_value": {
+        "db_connection_exhaustion_detected": true
+      }
+    },
+    {
+      "rule_id": 17,
+      "category": "Batch",
+      "target": "Abnormal Termination",
+      "severity": "SEV1",
+      "description": "Batch abnormal termination detected",
+      "threshold": "On detection",
+      "actual_value": {
+        "batch_abnormal_termination_detected": true
+      }
+    },
+    {
+      "rule_id": 18,
+      "category": "Batch",
+      "target": "Incomplete within Time Limit",
+      "severity": "SEV1",
+      "description": "Batch time limit exceeded",
+      "threshold": "Time limit exceeded",
+      "actual_value": {
+        "batch_time_limit_exceeded": true
+      }
+    },
+    {
+      "rule_id": 21,
+      "category": "External Integration",
+      "target": "Timeout Rate",
+      "severity": "SEV1",
+      "description": "External integration timeout rate reached 10%",
+      "threshold": "10% or higher",
+      "actual_value": {
+        "external_integration_timeout_rate_percent": 10.5
+      }
+    },
+    {
+      "rule_id": 22,
+      "category": "External Integration",
+      "target": "Consecutive Failures",
+      "severity": "SEV1",
+      "description": "External integration consecutive failures reached 10",
+      "threshold": "10 consecutive times",
+      "actual_value": {
+        "external_integration_consecutive_failures": 10
+      }
+    },
+    {
+      "rule_id": 24,
+      "category": "Generative AI",
+      "target": "Call Failure Rate",
+      "severity": "SEV1",
+      "description": "Generative AI call failure rate reached 10%",
+      "threshold": "10% or higher",
+      "actual_value": {
+        "genai_call_failure_rate_percent": 10.2
+      }
+    },
+    {
+      "rule_id": 25,
+      "category": "Generative AI",
+      "target": "Timeout Rate",
+      "severity": "SEV1",
+      "description": "Generative AI timeout rate reached 10%",
+      "threshold": "10% or higher",
+      "actual_value": {
+        "genai_timeout_rate_percent": 10.1
+      }
+    },
+    {
+      "rule_id": 6,
+      "category": "Application Performance",
+      "target": "Response Time (Without LLM)",
+      "severity": "SEV2",
+      "description": "Response time without LLM exceeded target for 10 minutes",
+      "threshold": "Target exceeded for 10 minutes",
+      "actual_value": {
+        "response_time_without_llm_ms": 2400.0,
+        "response_time_without_llm_target_ms": 1000.0,
+        "response_time_without_llm_target_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 7,
+      "category": "Application Performance",
+      "target": "Response Time (With LLM)",
+      "severity": "SEV2",
+      "description": "Response time with LLM exceeded target for 10 minutes",
+      "threshold": "Target exceeded for 10 minutes",
+      "actual_value": {
+        "response_time_with_llm_ms": 4200.0,
+        "response_time_with_llm_target_ms": 2000.0,
+        "response_time_with_llm_target_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 8,
+      "category": "Application Performance",
+      "target": "HTTP 5xx Error Rate",
+      "severity": "SEV2",
+      "description": "HTTP 5xx error rate reached 1% for 5 minutes",
+      "threshold": "1% or higher for 5 minutes",
+      "actual_value": {
+        "http_5xx_error_rate_percent": 5.2,
+        "http_5xx_error_rate_breach_minutes": 5
+      }
+    },
+    {
+      "rule_id": 10,
+      "category": "Resource",
+      "target": "Concurrent Connections",
+      "severity": "SEV2",
+      "description": "Concurrent connections exceeded design capacity",
+      "threshold": "Capacity exceeded",
+      "actual_value": {
+        "concurrent_connections": 1200,
+        "design_capacity_connections": 1000
+      }
+    },
+    {
+      "rule_id": 11,
+      "category": "Resource",
+      "target": "CPU Utilization",
+      "severity": "SEV2",
+      "description": "CPU utilization stayed at or above 80% for 15 minutes",
+      "threshold": "80% or higher for 15 minutes",
+      "actual_value": {
+        "cpu_utilization_percent": 97.0,
+        "cpu_80_breach_minutes": 20
+      }
+    },
+    {
+      "rule_id": 12,
+      "category": "Resource",
+      "target": "Memory Utilization",
+      "severity": "SEV2",
+      "description": "Memory utilization stayed at or above 80% for 15 minutes",
+      "threshold": "80% or higher for 15 minutes",
+      "actual_value": {
+        "memory_utilization_percent": 85.0,
+        "memory_80_breach_minutes": 15
+      }
+    },
+    {
+      "rule_id": 14,
+      "category": "Resource",
+      "target": "Storage Utilization",
+      "severity": "SEV2",
+      "description": "Storage utilization reached 90%",
+      "threshold": "90% or higher",
+      "actual_value": {
+        "storage_utilization_percent": 91.0
+      }
+    },
+    {
+      "rule_id": 19,
+      "category": "External Integration",
+      "target": "Execution Time Exceeded",
+      "severity": "SEV2",
+      "description": "Execution time exceeded expected time by 20%",
+      "threshold": "Expected time + 20%",
+      "actual_value": {
+        "execution_time_seconds": 130.0,
+        "expected_execution_time_seconds": 100.0
+      }
+    },
+    {
+      "rule_id": 20,
+      "category": "External Integration",
+      "target": "Abnormal Ingestion Count",
+      "severity": "SEV2",
+      "description": "Ingestion count changed by \u00b130% compared to previous day",
+      "threshold": "\u00b130% compared to previous day",
+      "actual_value": {
+        "ingestion_count_current_day": 650,
+        "ingestion_count_previous_day": 1000
+      }
+    },
+    {
+      "rule_id": 21,
+      "category": "External Integration",
+      "target": "Timeout Rate",
+      "severity": "SEV2",
+      "description": "External integration timeout rate reached 3%",
+      "threshold": "3% or higher",
+      "actual_value": {
+        "external_integration_timeout_rate_percent": 10.5
+      }
+    },
+    {
+      "rule_id": 22,
+      "category": "External Integration",
+      "target": "Consecutive Failures",
+      "severity": "SEV2",
+      "description": "External integration consecutive failures reached 5",
+      "threshold": "5 consecutive times",
+      "actual_value": {
+        "external_integration_consecutive_failures": 10
+      }
+    },
+    {
+      "rule_id": 23,
+      "category": "External Integration",
+      "target": "Response Time Increase",
+      "severity": "SEV2",
+      "description": "External integration response time reached 2x normal for 10 minutes",
+      "threshold": "2x normal levels for 10 minutes",
+      "actual_value": {
+        "external_integration_response_time_ms": 6000.0,
+        "external_integration_normal_response_time_ms": 2500.0,
+        "external_integration_response_time_breach_minutes": 10
+      }
+    },
+    {
+      "rule_id": 24,
+      "category": "Generative AI",
+      "target": "Call Failure Rate",
+      "severity": "SEV2",
+      "description": "Generative AI call failure rate reached 3%",
+      "threshold": "3% or higher",
+      "actual_value": {
+        "genai_call_failure_rate_percent": 10.2
+      }
+    },
+    {
+      "rule_id": 25,
+      "category": "Generative AI",
+      "target": "Timeout Rate",
+      "severity": "SEV2",
+      "description": "Generative AI timeout rate reached 3%",
+      "threshold": "3% or higher",
+      "actual_value": {
+        "genai_timeout_rate_percent": 10.1
+      }
+    },
+    {
+      "rule_id": 9,
+      "category": "Application Performance",
+      "target": "Exception Count",
+      "severity": "SEV3",
+      "description": "Exception count increased 2x compared to previous week",
+      "threshold": "2x increase compared to previous week",
+      "actual_value": {
+        "exception_count_current_week": 240,
+        "exception_count_previous_week": 100
+      }
+    },
+    {
+      "rule_id": 10,
+      "category": "Resource",
+      "target": "Concurrent Connections",
+      "severity": "SEV3",
+      "description": "Concurrent connections reached 90% of design capacity",
+      "threshold": "90% of design capacity reached",
+      "actual_value": {
+        "concurrent_connections": 1200,
+        "design_capacity_connections": 1000
+      }
+    },
+    {
+      "rule_id": 14,
+      "category": "Resource",
+      "target": "Storage Utilization",
+      "severity": "SEV3",
+      "description": "Storage utilization reached 80%",
+      "threshold": "80% or higher",
+      "actual_value": {
+        "storage_utilization_percent": 91.0
+      }
+    },
+    {
+      "rule_id": 15,
+      "category": "Resource",
+      "target": "DB Connections",
+      "severity": "SEV3",
+      "description": "DB connections reached 85% of maximum capacity",
+      "threshold": "85% of maximum capacity",
+      "actual_value": {
+        "db_connections_in_use": 88,
+        "db_connection_max_capacity": 100
+      }
+    },
+    {
+      "rule_id": 26,
+      "category": "Generative AI",
+      "target": "Average Token Count",
+      "severity": "SEV3",
+      "description": "Generative AI average token count increased by 50% compared to previous week",
+      "threshold": "+50% compared to previous week",
+      "actual_value": {
+        "genai_average_token_count_current_week": 18000,
+        "genai_average_token_count_previous_week": 10000
+      }
+    }
+  ],
+  "llm_summary": "36 incidents detected. Highest severity is SEV1. Top impacted area: Health and Availability / Web Application. Use deterministic rules for severity and investigate the SEV1 items first."
+}
